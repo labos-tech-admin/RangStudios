@@ -16,7 +16,7 @@ const productSchema = new mongoose.Schema(
     mrp: { type: Number, default: 0 },
     category: {
       type: String,
-      enum: ['T-Shirts', 'Shirts', 'Hoodies', 'Jeans', 'Joggers', 'Shorts', 'Jackets', 'Kids', 'Accessories'],
+      enum: ['T-Shirts'],
       required: true,
     },
     gender: { type: String, enum: ['Men', 'Women', 'Unisex', 'Kids'], default: 'Unisex' },

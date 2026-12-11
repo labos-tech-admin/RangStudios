@@ -162,3 +162,19 @@ table.tbl { width: 100%; border-collapse: collapse; background: #fff; border: 3p
 @media (prefers-reduced-motion: reduce) {
   .cloud-float, .bouncer { animation: none !important; }
 }
+
+/* ---------- Anime action effects ---------- */
+.slash {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 55vw;
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, #ffffff 45%, var(--slash-color, #5ec8ff) 60%, transparent);
+  box-shadow: 0 0 14px var(--slash-color, #5ec8ff), 0 0 30px var(--slash-color, #5ec8ff);
+  opacity: 0;
+}
+
+.hero-fighter { display: grid; place-items: center; }
+.hero-fighter svg { width: min(340px, 80vw); height: auto; }

@@ -12,13 +12,13 @@ const STD = [
   { size: 'XL', stock: 5 },
 ];
 
-const sample = [
-  { name: 'Cartoon Chill Oversized Tee', category: 'T-Shirts', gender: 'Unisex', price: 499, mrp: 999, color: 'Yellow', description: 'Soft cotton oversized tee with a traveling cartoon print.' },
-  { name: 'Ride Hard Graphic Hoodie', category: 'Hoodies', gender: 'Men', price: 1199, mrp: 2399, color: 'Black', description: 'Fleece hoodie with a bold cartoon rider print.' },
-  { name: 'Happy Blob Women Tee', category: 'T-Shirts', gender: 'Women', price: 549, mrp: 1099, color: 'Pink', description: 'Fitted tee with a smiling blob character.' },
-  { name: 'Stretch Fit Joggers', category: 'Joggers', gender: 'Men', price: 899, mrp: 1599, color: 'Grey', description: 'Relaxed-fit joggers with elastic cuffs.' },
-  { name: 'Denim Jacket Cartoon Patch', category: 'Jackets', gender: 'Unisex', price: 1599, mrp: 2999, color: 'Blue', description: 'Classic denim jacket with a cartoon patch.' },
-];
+// const sample = [
+//   { name: 'Cartoon Chill Oversized Tee', category: 'T-Shirts', gender: 'Unisex', price: 499, mrp: 999, color: 'Yellow', description: 'Soft cotton oversized tee with a traveling cartoon print.' },
+//   { name: 'Ride Hard Graphic Hoodie', category: 'Hoodies', gender: 'Men', price: 1199, mrp: 2399, color: 'Black', description: 'Fleece hoodie with a bold cartoon rider print.' },
+//   { name: 'Happy Blob Women Tee', category: 'T-Shirts', gender: 'Women', price: 549, mrp: 1099, color: 'Pink', description: 'Fitted tee with a smiling blob character.' },
+//   { name: 'Stretch Fit Joggers', category: 'Joggers', gender: 'Men', price: 899, mrp: 1599, color: 'Grey', description: 'Relaxed-fit joggers with elastic cuffs.' },
+//   { name: 'Denim Jacket Cartoon Patch', category: 'Jackets', gender: 'Unisex', price: 1599, mrp: 2999, color: 'Blue', description: 'Classic denim jacket with a cartoon patch.' },
+// ];
 
 async function run() {
   await mongoose.connect(process.env.MONGODB_URI);

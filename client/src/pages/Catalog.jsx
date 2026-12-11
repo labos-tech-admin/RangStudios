@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { api } from '../api';
 import ProductCard from '../components/ProductCard.jsx';
 
-const CATEGORIES = ['', 'T-Shirts', 'Shirts', 'Hoodies', 'Jeans', 'Joggers', 'Shorts', 'Jackets', 'Kids', 'Accessories'];
+const CATEGORIES = ['', 'T-Shirts'];
 
 export default function Catalog() {
   const [params, setParams] = useSearchParams();
@@ -35,7 +35,7 @@ export default function Catalog() {
       <h1 style={{ fontSize: '3rem', margin: '0 0 12px' }}>The Shop</h1>
 
       <div className="filters">
-        <input className="input" placeholder="Search tees, hoodies…" defaultValue={search}
+        <input className="input" placeholder="Search tees" defaultValue={search}
           onKeyDown={(e) => e.key === 'Enter' && update('search', e.currentTarget.value.trim())} />
         <select className="select" value={category} onChange={(e) => update('category', e.target.value)}>
           {CATEGORIES.map((c) => <option key={c} value={c}>{c || 'All categories'}</option>)}

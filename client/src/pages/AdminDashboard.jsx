@@ -175,7 +175,7 @@ function ProductForm({ initial, onDone }) {
         <div className="field"><label className="label">MRP (₹)</label><input className="input" type="number" value={form.mrp} onChange={(e) => setForm({ ...form, mrp: e.target.value })} /></div>
         <div className="field"><label className="label">Category</label>
           <select className="select" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
-            {['T-Shirts', 'Shirts', 'Hoodies', 'Jeans', 'Joggers', 'Shorts', 'Jackets', 'Kids', 'Accessories'].map((c) => <option key={c}>{c}</option>)}
+            {['T-Shirts'].map((c) => <option key={c}>{c}</option>)}
           </select>
         </div>
         <div className="field"><label className="label">Gender</label>
