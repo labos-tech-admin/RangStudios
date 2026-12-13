@@ -16,7 +16,7 @@ export default function Register() {
     try {
       const { data } = await api.post('/auth/register', form);
       saveSession(data.token, data.user);
-      toast.success('Account created! Welcome to the gang 🎉');
+      toast.success('Account created! Welcome to the gang');
       navigate('/account');
     } catch (err) {
       toast.error(errMsg(err));
@@ -27,7 +27,7 @@ export default function Register() {
 
   return (
     <div className="card" style={{ maxWidth: 480, margin: '20px auto' }}>
-      <h1 style={{ fontSize: '2.8rem', margin: '0 0 10px' }}>Join the fun! 🎨</h1>
+      <h1 style={{ fontSize: '2.8rem', margin: '0 0 10px' }}>Join the fun!</h1>
       <form onSubmit={submit}>
         {[
           ['name', 'Full name', 'text', true],

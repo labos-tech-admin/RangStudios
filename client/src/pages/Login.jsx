@@ -29,7 +29,7 @@ export default function Login() {
 
   return (
     <div className="card" style={{ maxWidth: 440, margin: '20px auto' }}>
-      <h1 style={{ fontSize: '2.8rem', margin: '0 0 10px' }}>Hey there! 👋</h1>
+      <h1 style={{ fontSize: '2.8rem', margin: '0 0 10px' }}>Hey there!</h1>
       <p className="muted" style={{ marginTop: 0 }}>Log in to track orders and raise support tickets.</p>
       <form onSubmit={submit}>
         <div className="field">
