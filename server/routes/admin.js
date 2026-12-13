@@ -5,13 +5,13 @@ import Complaint from '../models/Complaint.js';
 import User from '../models/User.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 import { uploadImages } from '../middleware/upload.js';
+import { uploadImagesToCloud } from '../utils/cloudinary.js';
 import { sendMail, orderMailHtml } from '../utils/mailer.js';
 import { releaseStockForOrder } from '../utils/orderHelpers.js';
 
 const router = express.Router();
 router.use(requireAuth, requireAdmin);
 
-const imageUrl = (req, file) => `${req.protocol}://${req.get('host')}/uploads/${file.filename}`;
 
 // Parse sizes sent as JSON string from multipart form
 const parseSizes = (raw) => {
@@ -54,7 +54,7 @@ router.post('/products', (req, res, next) => {
         gender: b.gender,
         color: b.color,
         sizes: parseSizes(b.sizes),
-        images: (req.files || []).map((f) => imageUrl(req, f)),
+        images: await uploadImagesToCloud(req.files || []),
         isActive: b.isActive !== 'false',
       });
       res.status(201).json(product);
@@ -83,7 +83,7 @@ router.put('/products/:id', (req, res, next) => {
         const remove = typeof b.removeImages === 'string' ? JSON.parse(b.removeImages) : b.removeImages;
         product.images = product.images.filter((u) => !remove.includes(u));
       }
-      if (req.files?.length) product.images.push(...req.files.map((f) => imageUrl(req, f)));
+      if (req.files?.length) product.images.push(...(await uploadImagesToCloud(req.files)));
       await product.save();
       res.json(product);
     } catch (e) {
